@@ -1,0 +1,612 @@
+/* --- Menggunakan Variabel CSS Global dari style.css --- 
+:root {
+    --bg-primary: rgb(20, 20, 20);
+    --bg-secondary: black;
+    --text-primary: whitesmoke;
+    --text-secondary: gray;
+    --accent-color: orange;
+    --border-color: rgba(128, 128, 128, 0.2);
+}
+html.light_mode { ... } 
+*/
+
+/* Terapkan variabel tema ke elemen <html> untuk konsistensi */
+html {
+  background-color: var(--bg-primary);
+  transition: background-color 0.3s ease;
+}
+
+html.light_mode {
+  --bg-primary: rgb(240, 240, 240);
+  --bg-secondary: rgb(255, 255, 255);
+  --text-primary: rgb(30, 30, 30);
+  --text-secondary: rgb(80, 80, 80);
+  --accent-color: rgb(255, 140, 0);
+  --border-color: rgba(0, 0, 0, 0.1);
+}
+
+body {
+  /* Atur body agar mengambil seluruh tinggi viewport */
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-primary); /* Pastikan body mengambil warna tema */
+  color: var(--text-primary);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden; /* Mencegah scroll pada body utama */
+}
+
+/* === UTILITY CLASSES === */
+.hidden {
+  display: none !important;
+}
+/* Opacity 0 untuk transisi fade in/out yang smooth */
+.hidden_content {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+/* =========================== */
+/* 1. LAYOUT CHATROOM UTAMA */
+/* =========================== */
+.chatroom_container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  /* transition: opacity 0.5s ease; -> Dipindah ke .hidden_content */
+}
+
+/* --- HEADER / NAVBAR --- */
+.chat_header {
+  background-color: var(--bg-secondary);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+}
+
+.chat_navbar {
+  padding: 15px 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo_chat {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.logo_chat:hover {
+  color: var(--accent-color);
+}
+
+/* Menu PC */
+.pc_nav_menu {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Style umum untuk link/tombol di Navbar */
+.nav_link_chat,
+.nav_button_chat,
+.username_display {
+  color: var(--text-primary);
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 5px 0;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* Efek Hover (Garis Bawah Smooth - Mirip Index) */
+.nav_link_chat::after,
+.nav_button_chat::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+.nav_link_chat:hover::after,
+.nav_button_chat:hover::after {
+  width: 100%;
+}
+
+.username_display {
+  color: var(--accent-color);
+  font-weight: bold;
+}
+
+.nav_button_chat {
+  background: none;
+  border: none;
+}
+
+/* Hamburger (Hanya Tampil di Mobile) */
+.hamburger_chat_menu {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1rem; /* Ukuran teks 'Menu' */
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* --- MOBILE SLIDE-IN MENU --- */
+.mobile_slide_menu {
+  position: fixed;
+  top: 0;
+  right: -280px; /* Posisi tersembunyi */
+  width: 250px;
+  height: 100%;
+  background-color: var(--bg-secondary);
+  z-index: 1500;
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+  transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Animasi smooth modern */
+  padding: 20px;
+}
+
+.mobile_slide_menu.active {
+  right: 0;
+}
+
+.close_menu_button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.mobile_menu_items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-top: 50px;
+}
+
+.mobile_menu_title {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 10px;
+}
+
+.mobile_nav_link,
+.mobile_nav_button {
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  padding: 10px 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.mobile_nav_link:hover,
+.mobile_nav_button:hover {
+  color: var(--accent-color);
+}
+.change_pass_btn {
+  color: var(--accent-color);
+}
+
+/* --- MAIN CHAT AREA --- */
+.chat_main {
+  flex-grow: 1; /* Memastikan chat_main mengambil ruang yang tersisa */
+  overflow-y: auto; /* Memungkinkan scrolling di area pesan */
+  overflow-x: hidden; /* **[PERBAIKAN UTAMA]** Sembunyikan scroll horizontal */
+  padding: 20px 50px;
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling di iOS */
+}
+
+/* Container untuk pesan (membalik urutan agar pesan terbaru di bawah) */
+.message_list_container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Memastikan pesan menempel di bawah */
+  min-height: 100%; /* Penting agar flex-end bekerja */
+}
+
+/* --- PESAN CHAT --- */
+.message_bubble {
+  display: flex;
+  margin-bottom: 10px;
+  /* Animasi kemunculan pesan satu per satu */
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+  max-width: 80%; /* Batasi lebar pesan */
+}
+
+.message_bubble.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.message_bubble.my_message {
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+.message_content {
+  background-color: var(--bg-secondary);
+  padding: 10px 15px;
+  border-radius: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  position: relative;
+  cursor: pointer; /* Untuk fitur reply */
+  max-width: 100%; /* **[PENYESUAIAN]** Pastikan konten tidak melebihi lebar bubble */
+}
+
+.message_bubble.my_message .message_content {
+  /* Menggunakan var() untuk memastikan warna yang benar */
+  background-color: var(--accent-color);
+  color: var(--bg-secondary);
+  border-bottom-right-radius: 2px;
+}
+
+.message_bubble:not(.my_message) .message_content {
+  background-color: rgba(128, 128, 128, 0.1); /* Warna latar pesan orang lain */
+  color: var(--text-primary);
+  border-bottom-left-radius: 2px;
+}
+
+.message_sender {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--accent-color);
+  margin-bottom: 3px;
+  display: block;
+}
+
+.message_bubble.my_message .message_sender {
+  color: var(--bg-secondary);
+}
+
+.message_text {
+  font-size: 1rem;
+  /* **[PERBAIKAN UTAMA]** Gunakan kombinasi ini untuk pemotongan kata yang agresif */
+  word-break: break-word; 
+  overflow-wrap: break-word; 
+  white-space: pre-wrap;
+  
+  line-height: 1.4;
+  padding-right: 15px; /* Ruang untuk tombol hapus jika ada */
+}
+
+.message_time {
+  font-size: 0.7rem;
+  display: block;
+  text-align: right;
+  margin-top: 5px;
+  /* --- PERBAIKAN WARNA TANGGAL/WAKTU --- */
+  /* Warna default (pesan orang lain) */
+  color: var(--text-secondary);
+}
+
+.message_bubble.my_message .message_time {
+  /* Warna untuk pesan sendiri (kontras dengan accent-color) */
+  color: var(--bg-secondary);
+  opacity: 0.8;
+}
+
+/* Style khusus untuk pesan yang sudah dihapus */
+.message_content.deleted {
+  background-color: rgba(128, 128, 128, 0.05); /* Latar yang lebih pudar */
+  color: var(--text-secondary);
+  font-style: italic;
+  border-left: 3px solid var(--text-secondary);
+}
+.message_content.deleted .message_sender,
+.message_content.deleted .message_time,
+.message_content.deleted .message_text {
+  color: var(--text-secondary);
+}
+
+.delete_button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: none;
+  border: none;
+  color: var(--bg-primary);
+  font-size: 0.7rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+.message_bubble:not(.my_message) .delete_button {
+  color: var(--text-secondary);
+}
+
+.delete_button:hover {
+  opacity: 1;
+}
+
+/* --- PESAN REPLY (QUOTE) DALAM BUBBLE --- */
+.reply_quote {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-left: 3px solid var(--accent-color);
+  padding: 5px 10px;
+  margin-bottom: 5px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+
+  /* --- PERBAIKAN: Multi-line Ellipsis --- */
+  max-height: 40px; /* Batasi tinggi maksimum (sekitar 2 baris) */
+  overflow: hidden;
+
+  /* Izinkan teks turun baris */
+  white-space: normal;
+  /* **[PERBAIKAN]** Pastikan pemotongan kata di sini juga berfungsi */
+  word-break: break-word; 
+
+  /* Teknik untuk memotong dengan elipsis setelah 2 baris */
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Batasi maksimal 2 baris */
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
+}
+.message_bubble.my_message .reply_quote {
+  background-color: rgba(0, 0, 0, 0.1);
+  border-left-color: var(--bg-secondary);
+}
+
+.reply_quote .quote_sender {
+  font-weight: bold;
+  color: var(--accent-color);
+}
+.message_bubble.my_message .reply_quote .quote_sender {
+  color: var(--bg-secondary);
+}
+
+.reply_quote .quote_text {
+  color: var(--text-secondary);
+  display: block;
+  /* Tidak perlu overflow/text-overflow di sini karena sudah diatur di .reply_quote */
+}
+
+/* --- FOOTER / INPUT AREA --- */
+.chat_footer {
+  padding: 10px 50px;
+  background-color: var(--bg-secondary);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+}
+
+.input_area {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end; /* PERBAIKAN: Agar tombol tetap di bawah saat textarea membesar */
+}
+
+#message_input {
+  flex-grow: 1;
+  padding: 10px 15px;
+  border-radius: 25px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  /* PERUBAHAN UTAMA UNTUK TEXTAREA */
+  resize: none; /* Nonaktifkan resizing manual oleh user */
+  overflow-y: hidden; /* Sembunyikan scrollbar bawaan */
+  min-height: 45px; /* Tetapkan tinggi minimum (sama seperti input sebelumnya) */
+  max-height: 200px; /* Batasi tinggi maksimum (misal: 6-8 baris) */
+  box-sizing: border-box; /* Memastikan padding tidak menambah lebar/tinggi di luar batas */
+  line-height: 1.4; /* Jarak antar baris */
+}
+
+#message_input:focus {
+  border-color: var(--accent-color);
+  outline: none;
+  box-shadow: 0 0 5px rgba(255, 140, 0, 0.5);
+}
+
+.send_button {
+  padding: 10px 20px;
+  background-color: var(--accent-color);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.send_button:hover {
+  /* Menggunakan fungsi darken jika tidak ada CSS preprocess. Untuk saat ini, ubah opacity/shadow. */
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+/* --- REPLY BAR (TEMPAT PERBAIKAN UTAMA) --- */
+.reply_bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 15px;
+  margin-bottom: 5px;
+  background-color: rgba(255, 140, 0, 0.1);
+  border-left: 3px solid var(--accent-color);
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.reply_content {
+  flex-grow: 1; /* Pastikan mengambil ruang yang tersedia */
+  overflow: hidden; /* Penting untuk mencegah overflow pada div parent */
+  margin-right: 10px;
+}
+
+.reply_label {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--accent-color);
+  display: block;
+}
+
+.replied_message_text {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  margin: 0;
+
+  /* --- PERBAIKAN: Multi-line Ellipsis (Sama seperti .reply_quote) --- */
+  max-height: 38px; /* Batasi tinggi maksimum (sekitar 2 baris) */
+  overflow: hidden;
+
+  /* Izinkan teks turun baris */
+  white-space: normal;
+  /* **[PERBAIKAN]** Pastikan pemotongan kata di sini juga berfungsi */
+  word-break: break-word; 
+
+  /* Teknik untuk memotong dengan elipsis setelah 2 baris */
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Batasi maksimal 2 baris */
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
+}
+
+.cancel_reply_button {
+  background: none;
+  border: none;
+  color: var(--accent-color);
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+  flex-shrink: 0; /* Pastikan tombol tidak terpotong */
+}
+
+.cancel_reply_button:hover {
+  opacity: 1;
+}
+
+/* =========================== */
+/* 2. LOGIN POPUP */
+/* =========================== */
+
+.popup_overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.popup_content {
+  background-color: var(--bg-primary);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+
+.popup_title {
+  color: var(--accent-color);
+  margin-bottom: 10px;
+}
+
+.popup_text {
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+#login_popup input,
+#password_popup input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.action_button {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--accent-color);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.action_button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secondary_button {
+  margin-top: 10px;
+  background-color: var(--text-secondary);
+  color: var(--bg-primary);
+}
+
+.error_message {
+  color: red;
+  margin-top: 10px;
+}
+
+/* =========================== */
+/* 3. MEDIA QUERIES (Responsif) */
+/* =========================== */
+
+@media (max-width: 768px) {
+  /* Navbar Mobile */
+  .chat_navbar {
+    padding: 10px 20px;
+  }
+
+  .pc_nav_menu {
+    display: none; /* Sembunyikan menu PC */
+  }
+
+  .hamburger_chat_menu {
+    display: block; /* Tampilkan hamburger */
+  }
+
+  .chat_main {
+    padding: 10px 20px; /* Padding dikurangi */
+  }
+
+  .chat_footer {
+    padding: 10px 20px; /* Padding dikurangi */
+  }
+
+  .message_bubble {
+    max-width: 95%; /* Pesan lebih lebar di mobile */
+  }
+}

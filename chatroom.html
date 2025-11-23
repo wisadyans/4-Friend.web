@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&lt;4/&gt; Friend - Chatroom</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat_style.css">
+</head>
+
+<body>
+
+    <div id="login_popup_overlay" class="popup_overlay">
+        <div id="login_popup" class="popup_content">
+            <h2 class="popup_title">&lt;4/&gt; Friend Chatroom</h2>
+            <p id="login_message" class="popup_text">Masukkan Nama & Password Anda.</p>
+            <input type="text" id="username_input" placeholder="Nama Pengguna" maxlength="20">
+            <input type="password" id="password_input" placeholder="Password" maxlength="20">
+            <button id="login_button" class="action_button">Masuk</button>
+            <p id="error_message" class="error_message"></p>
+        </div>
+    </div>
+
+    <div id="chatroom_container" class="chatroom_container hidden_content">
+
+        <header class="chat_header">
+            <nav class="chat_navbar">
+                <a class="logo_chat" href="index.html">Chatroom</a>
+
+                <div class="pc_nav_menu" id="pc_nav_menu_container">
+                    <a class="nav_link_chat" href="index.html">Kembali</a>
+                    <span id="display_username" class="username_display"></span>
+                    <button id="logout_button" class="nav_button_chat">Logout</button>
+                    <button id="theme_toggle_button" class="nav_button_chat">
+                        <span id="theme_toggle_text">Terang</span>
+                    </button>
+                </div>
+
+                <button class="hamburger_chat_menu" id="hamburger_chat_menu" aria-label="Toggle navigation menu">
+                    Menu
+                </button>
+
+            </nav>
+        </header>
+
+        <div id="mobile_slide_menu" class="mobile_slide_menu">
+            <button class="close_menu_button" id="close_menu_button">X</button>
+            <div class="mobile_menu_items">
+                <p class="mobile_menu_title">User: <span id="mobile_display_username"></span></p>
+                <a class="mobile_nav_link" href="index.html">Kembali</a>
+                <button id="mobile_logout_button" class="mobile_nav_button">Logout</button>
+                <button id="mobile_theme_toggle_button" class="mobile_nav_button">
+                    Mode: <span id="mobile_theme_toggle_text">Terang</span>
+                </button>
+                <button id="change_pass_button" class="mobile_nav_button change_pass_btn">Ganti Password (1x)</button>
+            </div>
+        </div>
+
+
+        <main class="chat_main">
+            <div class="message_list_container" id="message_list_container">
+            </div>
+        </main>
+
+        <footer class="chat_footer">
+            <div id="reply_bar" class="reply_bar hidden">
+                <div class="reply_content">
+                    <span class="reply_label">Membalas pesan...</span>
+                    <p id="replied_message_text" class="replied_message_text"></p>
+                </div>
+                <button id="cancel_reply_button" class="cancel_reply_button">X</button>
+            </div>
+
+            <div class="input_area">
+                <textarea id="message_input" placeholder="Ketik pesan Anda..." rows="1"></textarea>
+                <button id="send_button" class="send_button">Kirim</button>
+            </div>
+        </footer>
+
+    </div>
+    </div>
+
+    <div id="password_popup_overlay" class="popup_overlay hidden">
+        <div id="password_popup" class="popup_content">
+            <h2 class="popup_title">Ganti Password (Sekali Saja)</h2>
+            <p class="popup_text">Masukkan password baru Anda. Tindakan ini hanya bisa dilakukan 1x!</p>
+            <input type="password" id="new_password_input" placeholder="Password Baru">
+            <button id="save_password_button" class="action_button">Simpan Password Baru</button>
+            <button id="cancel_password_button" class="action_button secondary_button">Batal</button>
+            <p id="password_error_message" class="error_message"></p>
+        </div>
+    </div>
+
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+    <script src="chat.js"></script>
+    <script>
+        // Logika untuk menerapkan tema dari localStorage saat halaman chatroom dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            const htmlElement = document.documentElement;
+
+            // Terapkan tema ke <html> element
+            if (savedTheme === 'light') {
+                htmlElement.classList.add('light_mode');
+            } else {
+                htmlElement.classList.remove('light_mode');
+            }
+        });
+    </script>
+</body>
+
+</html>

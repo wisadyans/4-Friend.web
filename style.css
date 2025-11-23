@@ -1,0 +1,560 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box; /* Penting untuk responsif */
+}
+
+/* --- TEMA DARK MODE (Variabel CSS) --- */
+:root {
+    /* Warna Dasar Dark Mode */
+    --bg-primary: rgb(20, 20, 20);
+    --bg-secondary: black;
+    --text-primary: whitesmoke;
+    --text-secondary: gray;
+    --accent-color: orange;
+    --border-color: rgba(128, 128, 128, 0.2);
+}
+
+body {
+  background-color: var(--bg-primary);
+  font-family: Arial, Helvetica, sans-serif;
+  scroll-behavior: smooth;
+  transition: background-color 0.3s ease; /* Transisi untuk tema */
+}
+
+/* --- TEMA LIGHT MODE --- */
+body.light_mode {
+    --bg-primary: rgb(240, 240, 240);
+    --bg-secondary: rgb(255, 255, 255);
+    --text-primary: rgb(30, 30, 30);
+    --text-secondary: rgb(80, 80, 80);
+    --accent-color: rgb(255, 140, 0);
+    --border-color: rgba(0, 0, 0, 0.1);
+
+    color: var(--text-primary); /* Pastikan teks di body berubah */
+}
+
+/* --- ANIMASI SCROLL (FADE IN UP) --- */
+/* Kondisi Awal: Elemen tersembunyi dan sedikit di bawah */
+.animate_fade_in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Kondisi Akhir: Elemen terlihat dan kembali ke posisi normal */
+.animate_fade_in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* WILAYAH NAVIGATION BAR */
+
+.main_header {
+    background-color: var(--bg-secondary);
+    /* Hapus: position: fixed; */ 
+    position: static; /* Mengatur posisi normal agar menempel di atas */
+    width: 100%;
+    z-index: 1000; 
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
+}
+
+.function_navbar {
+    /* Padding disesuaikan agar menempel di atas */
+    padding: 15px 50px; 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: var(--text-primary);
+    font-size: 1.5rem; 
+    font-weight: bold;
+    transition: all 0.5s ease 0s;
+}
+
+.logo:hover {
+    color: var(--accent-color);
+    font-size: 1.6rem;
+}
+
+ul {
+    display: flex;
+    gap: 20px;
+}
+
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
+    padding: 5px 0;
+    position: relative;
+}
+
+/* --- HIGHLIGHT MENU AKTIF --- */
+.nav_link.active {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* Efek garis bawah modern untuk link navigasi */
+a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    transition: width 0.3s ease;
+}
+
+a:hover::after,
+.nav_link.active::after {
+    width: 100%;
+}
+
+
+/* Gaya Hamburger Menu (Disembunyikan di PC) */
+.hamburger_menu {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin-left: 20px; 
+}
+
+/* Gaya Dark Mode Toggle */
+.dark_mode_toggle {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.2s ease;
+    /* Ubah: Dihapus margin-left: auto; */
+    margin-left: 20px; /* Jarak dari logo */
+}
+
+.dark_mode_toggle:hover {
+    color: var(--accent-color);
+    transform: scale(1.1);
+}
+
+/* WILAYAH CONTENT 1 */
+
+.function_content1 {
+    /* Hapus: margin-top: 100px; karena navbar sudah tidak fixed */
+    padding: 20px;
+    padding-top: 50px; /* Tambahkan padding agar tidak terlalu mepet ke navbar */
+    text-align: center;
+    min-height: 40vh; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.welcome {
+    color: var(--text-primary);
+    font-size: 3rem; 
+}
+
+.paragraf1 {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* WILAYAH CONTENT 2 */
+
+.function_content2 {
+    margin-top: 50px;
+    padding: 20px;
+    justify-content: center;
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 10px;
+}
+
+.menu {
+    padding: 10px;
+    color: var(--text-secondary);
+    width: 100%; 
+    text-align: center;
+}
+
+.link_menu {
+    padding: 10px 15px;
+    margin: 5px; 
+    transition: all 0.3s ease-in-out;
+    border: solid transparent 1px; 
+}
+
+/* --- EFEK HOVER MODERN UNTUK MENU --- */
+.link_menu_modern {
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 50px; 
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.link_menu_modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--accent-color);
+    transform: scaleX(0); 
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.2, 0.5, 0.3, 1);
+    border-radius: 50px;
+    z-index: -1;
+}
+
+.link_menu_modern:hover::before {
+    transform: scaleX(1); 
+}
+
+.link_menu_modern:hover {
+    color: var(--bg-secondary); 
+    font-weight: bold;
+    border-color: var(--accent-color);
+}
+
+
+/* WILAYAH GARIS */
+hr {
+    margin: 30px 50px;
+    border-color: var(--border-color);
+}
+
+/* WILAYAH CONTENT ABOUT */
+
+.content_about {   
+    margin-top: 30px;
+    padding: 20px;
+}
+
+.about {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.tittle_about {
+    padding: 10px 0;
+    margin-top: 20px;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+.paragraf1_about {
+    margin-left: 20px;
+    padding-right: 20px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.function_about_end {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.paragraf_about_end {
+    color: var(--text-primary);
+    border: solid var(--text-secondary);
+    border-radius: 10px;
+    padding: 15px;
+    background-color: rgba(128, 128, 128, 0.084);
+    max-width: 800px; 
+    margin: 0 auto; 
+    transition: background-color 0.3s ease;
+}
+
+/* WILAYAH COTENT GALLERY */
+
+.content_gallery {
+    padding: 20px;
+}
+
+.gallery {
+    text-align: center;
+    color: var(--text-primary);
+    text-decoration: underline var(--border-color) ;
+    margin-bottom: 10px;
+}
+
+.paragraf_gallery {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+}
+
+.function_bagian1 {
+    display: flex;
+    flex-direction: row; 
+    margin-top: 30px;
+    gap: 30px;
+    align-items: center; 
+}
+
+.tittle_gallery {
+    text-decoration: underline var(--text-secondary);
+    margin-top: 30px;
+    color: var(--text-primary);
+}
+
+.main_foto1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--border-color);
+    border: solid var(--text-secondary);
+    border-radius: 15px;
+    flex-grow: 1; 
+    min-width: 300px;
+    padding: 10px;
+}
+
+.foto1 {
+    border-radius: 10px;
+    max-width: 100%; 
+    height: auto;
+    display: block; /* Agar gambar tidak memiliki celah bawah */
+}
+
+.paragraf_foto {
+    color: var(--text-secondary);
+    flex-grow: 1;
+}
+
+span {
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+/* WILAYAH FOOTER */
+
+footer {
+    background-color: var(--bg-secondary);
+    margin-top: 50px;
+    padding-top: 1px;
+    transition: background-color 0.3s ease;
+}
+
+.function_logo_footer {
+    background-color: rgba(128, 128, 128, 0.15);
+    padding: 15px 0;
+    transition: background-color 0.3s ease;
+}
+
+.logo_footer{
+    text-align: center;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+}
+
+.function_footer {
+    display: flex;
+    flex-wrap: wrap; 
+    padding: 20px;
+    /* FIX: Rata tengah konten footer */
+    justify-content: center;
+    max-width: 1200px; /* Batasi lebar agar tetap rapi saat di tengah */
+    margin: 0 auto; /* Tengah-kan container footer */
+}
+
+.function_link_navigasi,
+.function_link_menu,
+.function_credit,
+.function_follow,
+.function_follow2 {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+    gap: 8px;
+    /* FIX: Elemen rata tengah */
+    margin-right: 40px; /* Tambahkan jarak antar kolom */
+    min-width: 150px; 
+}
+
+.function_follow2 {
+    margin-top: 10px; 
+}
+
+.tittle_footer {
+    color: var(--text-primary);
+    font-size: 1rem;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.link_footer {
+    color: var(--text-secondary);
+    font-weight: normal; 
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.link_footer:hover {
+    color: var(--text-primary);
+    font-weight: bold;
+}
+
+.link_footer_follow {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* ======================================= */
+/* MEDIA QUERY UNTUK TABLET DAN MOBILE */
+/* ======================================= */
+
+@media (max-width: 768px) {
+    
+    /* NAVIGASI & HAMBURGER */
+    .function_navbar {
+        padding: 10px 20px; /* Padding dikurangi agar menempel di atas */
+    }
+
+    /* Tampilkan Hamburger */
+    .hamburger_menu {
+        display: block;
+        z-index: 1001; 
+    }
+
+    /* Posisikan Dark Mode Toggle di samping logo */
+    .dark_mode_toggle {
+        /* Kembali ke posisi awal, di PC tersembunyi, di Mobile terlihat */
+        margin-left: auto; /* Dorong ke kanan, sebelum hamburger */
+        margin-right: 20px; /* Jarak dari hamburger */
+    }
+    
+    ul {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: -100%; 
+        width: 70%; 
+        height: 100%;
+        background-color: var(--bg-secondary); 
+        padding: 80px 30px 20px; /* Padding atas disesuaikan */
+        transition: right 0.3s ease-in-out; 
+        gap: 30px;
+        z-index: 1000;
+        align-items: flex-start;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+    }
+
+    ul.active {
+        right: 0; 
+    }
+
+    ul li a {
+        font-size: 1.2rem;
+    }
+    
+    /* CONTENT 1 */
+    .function_content1 {
+        /* Hapus margin-top, pertahankan padding-top */
+        padding-top: 30px; 
+    }
+
+    .welcome {
+        font-size: 2.5rem;
+    }
+
+    /* CONTENT 2 (Menu) */
+    .function_content2 {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .menu {
+        margin-bottom: 10px;
+    }
+
+    .link_menu {
+        width: 80%; 
+        text-align: center;
+        margin: 5px auto;
+    }
+
+    /* GALLERY */
+    .function_bagian1 {
+        flex-direction: column; 
+        gap: 15px;
+    }
+
+    .main_foto1 {
+        width: 100%;
+        height: auto;
+        padding: 5px;
+    }
+    
+    .foto1 {
+        width: 100%;
+        max-width: 350px; 
+    }
+
+    /* FOOTER */
+    .function_footer {
+        flex-direction: column;
+        align-items: flex-start;
+        max-width: none;
+    }
+
+    .function_link_navigasi,
+    .function_link_menu,
+    .function_credit,
+    .function_follow,
+    .function_follow2 {
+        width: 100%;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 15px;
+        margin-right: 0;
+    }
+
+    .function_follow2 {
+        margin-top: 10px; 
+    }
+    
+    .function_follow2:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+}
+
+/* Perubahan untuk perangkat dengan lebar kurang dari 480px (Mobile Kecil) */
+@media (max-width: 480px) {
+    .welcome {
+        font-size: 2rem;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    .hamburger_menu {
+        font-size: 1.2rem;
+    }
+
+    .link_menu {
+        width: 95%;
+    }
+}
